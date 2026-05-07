@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+
+<!--
+  com.npb.notify.plist  -  macOS 自動実行の設定ファイル
+  ========================================================
+
+  【launchd（ランチディー）とは？】
+    macOS に最初から入っている「定期実行マネージャー」。
+    「このスクリプトを○分おきに実行して」と登録しておくと、
+    Mac が起きている間ずっと自動でやってくれる。
+    Windowsで言う「タスクスケジューラー」に相当。
+
+  【このファイルの使い方】
+    1. このファイルを ~/Library/LaunchAgents/ にコピー
+    2. ターミナルで: launchctl load ~/Library/LaunchAgents/com.npb.notify.plist
+    これだけで5分おきにスクリプトが自動実行される。
+
+  【注意】Mac がスリープ中は実行されません。
+         常時起動している Mac、またはスリープしない設定にしてください。
+-->
+
+<plist version="1.0">
+<dict>
+
+    <!-- ジョブの名前（ユニークなら何でも良い） -->
+    <key>Label</key>
+    <string>com.npb.notify</string>
+
+    <!-- 実行するコマンドとその引数 -->
+    <!-- 【IT用語】引数（ひきすう）= プログラムに渡す追加情報。
+         ここでは「python3 に /Users/jun/npb-notify/npb_notify.py を実行して」と指定 -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/jun/npb-notify/npb_notify.py</string>
+    </array>
+
+    <!-- 300秒（5分）おきに実行 -->
+    <!-- 試合中は5分で大きくスコアが動くので5分がちょうど良い -->
+    <key>StartInterval</key>
+    <integer>300</integer>
+
+    <!-- macOS 起動時に自動で読み込む -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- ログファイルの出力先（確認用） -->
+    <!-- 【IT用語】ログ = プログラムの実行記録。うまく動かないときの手がかりになる -->
+    <key>StandardOutPath</key>
+    <string>/Users/jun/npb-notify/npb_notify.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/jun/npb-notify/npb_notify_error.log</string>
+
+</dict>
+</plist>
